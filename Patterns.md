@@ -37,3 +37,41 @@ func createNavController(viewController: UIViewController, itemName: String, ite
 Creates `UINavigationController` instance with provided data. 
 
 `itemName` and `itemImage` properties will be set up as `UITabBarItem`
+
+# Service Locator
+
+Class responsible for providing dependencies of the application.
+
+It has singleton. I thought, it would be great idea so there won't be any need to provide module dependencies, but it is impossible to use `ServiceLocator` class inside modules
+
+## Core Data
+
+```swift
+private let coreDataManager: CoreDataManagerProtocol
+```
+
+Core Data Manager. It is responsible for all operations connected with persistance.
+
+```swift
+func resolveCoreDataManager() -> CoreDataManagerProtocol
+```
+
+Method that resolves and provides us `CoreDataManager` object.
+
+**Returns**: `CoreDataManager` instance.
+
+## Networking
+
+```swift
+private let networkManager: NetworkManagerProtocol
+```
+
+Network Manager. It is responsible for all network requests of this app.
+
+```swift
+func resolveNetworkManager() -> NetworkManagerProtocol
+```
+
+Method that resolves and provides us `NetworkManager` object.
+
+Returns: `NetworkManager`` instance.
