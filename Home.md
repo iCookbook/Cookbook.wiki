@@ -4,4 +4,4 @@ This project was written as a **final task** in online course: "iOS Developer д
 
 Technical requirements will be [here](https://github.com/iCookbook/Cookbook/wiki/Technical-Requirements).
 
-> Use paging navigation to get acquainted with the project
+> Use **paging** navigation to get acquainted with the project
