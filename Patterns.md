@@ -38,40 +38,52 @@ Creates `UINavigationController` instance with provided data.
 
 `itemName` and `itemImage` properties will be set up as `UITabBarItem`
 
-# Service Locator
+# DI Containter
 
-Class responsible for providing dependencies of the application.
+Class responsible setting up dependencies of the application.
 
-It has singleton. I thought, it would be great idea so there won't be any need to provide module dependencies, but it is impossible to use `ServiceLocator` class inside modules
+## Init
 
-## Core Data
+It has private init with 2 types of services and static methods, initializing itself.
+
+### Declaration
 
 ```swift
-private let coreDataManager: CoreDataManagerProtocol
+private init(networkManager: NetworkManagerProtocol, coreDataManager: CoreDataManagerProtocol)
 ```
+
+## Methods
+
+### `makeDefault()`
+
+Method that creates default application DI container.
+
+#### Declaration
+
+```swift
+static func makeDefault() -> AppDIContainer
+```
+
+**Returns**: App DI containter with default services' settings
+
+## Properties
+
+### `coreDataManager`
 
 Core Data Manager. It is responsible for all operations connected with persistance.
 
-```swift
-func resolveCoreDataManager() -> CoreDataManagerProtocol
-```
-
-Method that resolves and provides us `CoreDataManager` object.
-
-**Returns**: `CoreDataManager` instance.
-
-## Networking
+#### Declaration
 
 ```swift
-private let networkManager: NetworkManagerProtocol
+let coreDataManager: CoreDataManagerProtocol
 ```
+
+### `networkManager`
 
 Network Manager. It is responsible for all network requests of this app.
 
+#### Declaration
+
 ```swift
-func resolveNetworkManager() -> NetworkManagerProtocol
+let networkManager: NetworkManagerProtocol
 ```
-
-Method that resolves and provides us `NetworkManager` object.
-
-Returns: `NetworkManager`` instance.
