@@ -26,6 +26,8 @@ CocoaPods was chosen for several reasons:
 
 <img width="1419" alt="image" src="https://user-images.githubusercontent.com/60363270/211498587-4d157d95-d4c7-4939-9851-c8ddca100a35.png">
 
+All modules were created via the `pod lib create <Name>` command.
+
 ## Git Submodules
 
 For containing modules inside one giant git repo, we used git submodules.
