@@ -1,6 +1,38 @@
 ## Single Responsibility Principle
 ## Open-Closed Principle
+
+The simplest example is in creating `Endpoint`s. If you want to create new endpoint, you can add new method to the `public extension` and use it.
+
+```swift
+public extension Endpoint {
+
+    static func random() -> Self {
+        return Endpoint(path: "api/recipes/v2",
+                        parameters: [("type", "public"),
+                                     ("app_id", Credentials.appId),
+                                     ("app_key", Credentials.apiKey),
+                                     ("q", keywords.randomElement() ?? "chicken")]
+        )
+    }
+    
+    static func random(by category: String) -> Self {
+        return Endpoint(path: "api/recipes/v2",
+                        parameters: [("type", "public"),
+                                     ("app_id", Credentials.appId),
+                                     ("app_key", Credentials.apiKey),
+                                     ("cuisineType", category),
+                                     ("q", keywords.randomElement() ?? "chicken")]
+        )
+    }
+}
+```
+
 ## Liskov Substitution Principle
+
+This principle was implemented between such modules as [Common](https://github.com/Common), [Discover](https://github.com/Discover) and [Search](https://github.com/Search).
+
+The Liskov substitution principle (LSP) is a particular definition of a subtyping relation, called strong behavioral subtyping.
+
 ## Interface Segregation Principle
 
 We have two entities in Core Data and `CoreDataManager` class. Methods for both entities will be the same (CRUD operations), but we should segregate them into two interfaces, because components should not depend on interfaces that they do not use
