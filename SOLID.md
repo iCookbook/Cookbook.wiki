@@ -1,10 +1,10 @@
 ## Single Responsibility Principle
 
-Single responsibility principle was implemented in `CoreDataManager` class that is responsible only for working with Core Data. It is the only place where Core Data was `import`ed.
+1. Single responsibility principle was implemented in `CoreDataManager` class that is responsible only for working with Core Data. It is the only place where Core Data was `import`ed.
 
-The next example is in `NetworkManager` class that is responsible for networking. It is the only place where `URLSession` is being used.
+2. The next example is in `NetworkManager` class that is responsible for networking. It is the only place where `URLSession` is being used.
 
-And the most predictable answer is Interactor, for example, from VIPER - that is responsible for working with data.
+3. And the most predictable answer is Interactor, for example, from VIPER - that is responsible for working with data.
 
 ## Open-Closed Principle
 
